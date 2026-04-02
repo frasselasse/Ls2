@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LS2 Motorljudsanalys</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>LS2 Motorljudsanalys</h1>
+            <p class="subtitle">GM LS2 6.0L V8 &mdash; C6 Corvette &bull; Pontiac GTO &bull; Trailblazer SS</p>
+            <p class="description">Ladda upp ett videoklipp eller ljudfil med motorljud för avancerad frekvensanalys och feldiagnostik.</p>
+        </div>
+    </header>
+
+    <main>
+        <!-- Upload Section -->
+        <section class="upload-section" id="uploadSection">
+            <div class="upload-zone" id="dropZone">
+                <div class="upload-icon">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                </div>
+                <p class="upload-text">Dra och släpp en video- eller ljudfil här</p>
+                <p class="upload-hint">eller klicka för att välja fil</p>
+                <p class="upload-formats">MP4, MOV, AVI, MKV, WebM, WAV, MP3, FLAC, OGG (max 200 MB)</p>
+                <input type="file" id="fileInput" accept=".mp4,.mov,.avi,.mkv,.webm,.wav,.mp3,.flac,.ogg" hidden>
+            </div>
+            <div class="file-info" id="fileInfo" hidden>
+                <span class="file-name" id="fileName"></span>
+                <span class="file-size" id="fileSize"></span>
+                <button class="btn-remove" id="removeFile">&times;</button>
+            </div>
+            <button class="btn-analyze" id="analyzeBtn" disabled>Analysera motorljud</button>
+        </section>
+
+        <!-- Progress Section -->
+        <section class="progress-section" id="progressSection" hidden>
+            <div class="spinner"></div>
+            <p class="progress-text" id="progressText">Laddar upp fil...</p>
+            <div class="progress-steps">
+                <div class="step active" id="step1">Uppladdning</div>
+                <div class="step" id="step2">Ljudextraktion</div>
+                <div class="step" id="step3">Frekvensanalys</div>
+                <div class="step" id="step4">Diagnostik</div>
+            </div>
+        </section>
+
+        <!-- Error Section -->
+        <section class="error-section" id="errorSection" hidden>
+            <div class="error-box">
+                <h3>Fel</h3>
+                <p id="errorText"></p>
+                <button class="btn-retry" id="retryBtn">Försök igen</button>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection" hidden>
+            <h2>Analysresultat</h2>
+
+            <!-- Overview Cards -->
+            <div class="overview-grid">
+                <div class="card overview-card" id="healthCard">
+                    <h3>Motorstatus</h3>
+                    <div class="health-status" id="healthStatus"></div>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" id="overallConfidence"></div>
+                    </div>
+                    <span class="confidence-label" id="confidenceLabel"></span>
+                </div>
+                <div class="card overview-card">
+                    <h3>Uppskattat varvtal</h3>
+                    <div class="rpm-display" id="rpmDisplay">-- RPM</div>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" id="rpmConfidence"></div>
+                    </div>
+                    <span class="confidence-label" id="rpmConfLabel"></span>
+                </div>
+                <div class="card overview-card">
+                    <h3>Motor</h3>
+                    <div class="engine-info" id="engineInfo">GM LS2 6.0L V8</div>
+                    <div class="audio-info">
+                        <span>Längd: <strong id="audioDuration">--</strong> s</span>
+                        <span>Harmoniskt: <strong id="harmonicRatio">--</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fault Analysis -->
+            <div class="card faults-card">
+                <h3>Felanalys</h3>
+                <div class="faults-list" id="faultsList"></div>
+            </div>
+
+            <!-- Dominant Frequencies -->
+            <div class="card">
+                <h3>Dominanta frekvenser</h3>
+                <div class="freq-list" id="freqList"></div>
+            </div>
+
+            <!-- Visualizations -->
+            <div class="card viz-card">
+                <h3>Frekvensspektrum</h3>
+                <img id="spectrumImg" class="viz-img" alt="Frekvensspektrum">
+            </div>
+            <div class="card viz-card">
+                <h3>Spektrogram</h3>
+                <img id="spectrogramImg" class="viz-img" alt="Spektrogram">
+            </div>
+            <div class="card viz-card">
+                <h3>Vågform</h3>
+                <img id="waveformImg" class="viz-img" alt="Vågform">
+            </div>
+
+            <button class="btn-new" id="newAnalysis">Ny analys</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>LS2 Motorljudsanalys &mdash; Avancerad frekvensanalys för GM LS2 V8-motorer</p>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
